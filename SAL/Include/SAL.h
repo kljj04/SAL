@@ -1,0 +1,14 @@
+// SAL/Include/SAL.h
+// SAL Project
+// Copyright (C) 2026 SAL Developer kljj04
+
+#pragma once
+
+#include <Types.h>
+#include <SDL3/SDL.h>
+
+#define SAL_INIT_EVERYTHING (SDL_INIT_AUDIO | SDL_INIT_VIDEO | SDL_INIT_JOYSTICK | SDL_INIT_HAPTIC | SDL_INIT_GAMEPAD | SDL_INIT_EVENTS | SDL_INIT_SENSOR | SDL_INIT_CAMERA)
+
+SAL_API BOOLEAN   SAL_Init(VOID);
+SAL_API VOID      SAL_Quit(VOID);
+SAL_API PCCHAR8   SAL_GetError(VOID);
