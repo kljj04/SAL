@@ -1,6 +1,6 @@
 // Common/Types.h
-// CStar Project
-// Copyright (C) 2026 CStar Developer kljj04
+// SAL Project
+// Copyright (C) 2026 SAL Developer kljj04
 
 #pragma once
 
@@ -8,6 +8,10 @@
 #include <stddef.h>
 #ifdef SAL_PLATFORM_LINUX
 #include <sys/types.h>
+#endif
+
+#ifdef CC_GCC
+#warning "Using GCC compiler, some features may not be fully supported. Consider using Clang for better compatibility."
 #endif
 
 #undef CONST
@@ -25,33 +29,42 @@
 #undef NULL
 #undef TRUE
 #undef FALSE
-#undef PACKED
 #undef MS_ABI
 #undef SYSV_ABI
 #undef NORETURN
+#undef PACKED
 #undef ASM
+#undef NO_OPT
+#undef ATTRIBUTE
 #undef STATIC_ASSERT
 
-#define CONST                             const
-#define STATIC                            static
-#define EXTERN                            extern
-#define INLINE                            inline
-#define VOLATILE                          volatile
-#define CONSTEXPR                         constexpr
-#define TLOCAL                            thread_local
-#define AUTO                              auto
-#define SIGNED                            signed
-#define UNSIGNED                          unsigned
-#define NULLPTR                           nullptr
-#define NULL                              ((VOID *) 0)
-#define TRUE                              ((BOOLEAN) 1)
-#define FALSE                             ((BOOLEAN) 0)
-#define PACKED                            __attribute__((packed))
-#define MS_ABI                            __attribute__((ms_abi))
-#define SYSV_ABI                          __attribute__((sysv_abi))
-#define NORETURN                          __attribute__((noreturn))
+#define CONST          const
+#define STATIC         static
+#define EXTERN         extern
+#define INLINE         inline
+#define VOLATILE       volatile
+#define CONSTEXPR      constexpr
+#define TLOCAL         thread_local
+#define AUTO           auto
+#define SIGNED         signed
+#define UNSIGNED       unsigned
+#define NULLPTR        nullptr
+#define ATTRIBUTE(...) __attribute__((__VA_ARGS__))
+#define NULL           ((VOID *) 0)
+#define TRUE           ((BOOLEAN) 1)
+#define FALSE          ((BOOLEAN) 0)
+#define PACKED         ATTRIBUTE(packed)
+#define MS_ABI         ATTRIBUTE(ms_abi)
+#define SYSV_ABI       ATTRIBUTE(sysv_abi)
+#define NORETURN       ATTRIBUTE(noreturn)
 #define ASM                               __asm__ VOLATILE
 #define STATIC_ASSERT(Condition, Message) static_assert(Condition, Message)
+
+#ifdef CC_CLANG
+#define NO_OPT ATTRIBUTE(optnone)
+#else
+#define NO_OPT ATTRIBUTE(optimize("O0"))
+#endif
 
 typedef void               VOID;
 typedef uint8_t            BOOLEAN;
@@ -126,6 +139,7 @@ typedef INT64 OFFSET;
 typedef INTN  SSIZE;
 #endif
 
+
 #undef UINT128_MAX
 #undef INT128_MAX
 #undef INT128_MIN
@@ -169,6 +183,7 @@ typedef INTN  SSIZE;
 #define INTMAX_CONST(Value)  INTMAX_C(Value)
 #define UINTMAX_CONST(Value) UINTMAX_C(Value)
 
+#ifdef __BITINT_MAXWIDTH__
 #undef BITINT
 #undef INT
 #undef SINT
@@ -186,10 +201,12 @@ typedef INTN  SSIZE;
 #define SMAX(N) ((INT(N))(UMAX(N) >> 1))
 #define SMIN(N) ((INT(N))(-SMAX(N) - 1))
 
+#define BITINT_MAXBITS __BITINT_MAXWIDTH__
+#endif
+
 #define IGNORE(...)
 
-#define SAL_HIDDEN __attribute__((visibility("hidden")))
-#define SAL_PUBLIC __attribute__((visibility("default")))
-
+#define SAL_HIDDEN   ATTRIBUTE(visibility("hidden"))
+#define SAL_PUBLIC   ATTRIBUTE(visibility("default"))
 #define SAL_INTERNAL SAL_HIDDEN
 #define SAL_API      SAL_PUBLIC

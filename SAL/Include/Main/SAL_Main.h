@@ -1,4 +1,4 @@
-// SAL/Include/SAL.h
+// SAL/Include/SAL_Main.h
 // SAL Project
 // Copyright (C) 2026 SAL Developer kljj04
 

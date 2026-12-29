@@ -1,6 +1,6 @@
 # .clang-format
-# CStar Project
-# Copyright (C) 2026 CStar Developer kljj04
+# SAL Project
+# Copyright (C) 2026 SAL Developer kljj04
 
 BasedOnStyle: LLVM
 IndentWidth: 4

@@ -13,8 +13,10 @@ SAL Builder
 Usage: Scripts/Run.sh [command] [platform] [build type] [make arguments]
 
 Commands:
-  --build             Build SAL (default)
-  --rebuild           Clean all outputs, then build SAL
+  --build             Build SAL and test executable (default)
+  --test              Alias for --build
+  --run               Build and run Linux test executable
+  --rebuild           Clean all outputs, then build SAL and test executable
   --clean, -c         Remove all build outputs
   --format, -f        Format C sources and headers
   --help, -h          Show this help
@@ -42,6 +44,8 @@ MakeArgs=()
 while (( $# > 0 )); do
     case "$1" in
         --build) Action=Build ;;
+        --test) Action=Build ;;
+        --run) Action=Run ;;
         --rebuild) Action=Rebuild ;;
         --clean|-c) Action=Clean ;;
         --format|-f) Action=Format ;;
@@ -51,10 +55,25 @@ while (( $# > 0 )); do
         --all) Platform=; Target=BuildAll ;;
         --shared) BuildType=SHARED ;;
         --static) BuildType=STATIC ;;
+        --updatedocs)
+            if [[ ! -x Scripts/Docs.sh ]]; then
+                echo "Documentation generation is only available in the maintainer environment." >&2
+                exit 1
+            fi
+            exec Scripts/Docs.sh
+            ;;
         *) MakeArgs+=("$1") ;;
     esac
     shift
 done
+
+if [[ "$Action" == Run ]]; then
+    if [[ "$Target" == BuildAll || "$Platform" == WIN64 ]]; then
+        printf 'Run requires Linux.\n' >&2
+        exit 1
+    fi
+    Target=Run
+fi
 
 if [[ -n "$Platform" ]]; then
     MakeArgs+=("PLATFORM=$Platform")
@@ -94,7 +113,7 @@ fi
 Jobs="$(nproc)"
 Started=$SECONDS
 printf '%sSAL Builder%s  /  %s\n' "$Accent" "$Reset" "$Action" >&2
-if [[ "$Action" == Build || "$Action" == Rebuild ]]; then
+if [[ "$Action" == Build || "$Action" == Rebuild || "$Action" == Run ]]; then
     PlatformLabel="${Platform:-Makefile default}"
     TypeLabel="${BuildType:-Makefile default}"
     for Arg in "${MakeArgs[@]}"; do
@@ -110,7 +129,7 @@ if [[ "$Action" == Build || "$Action" == Rebuild ]]; then
 fi
 
 case "$Action" in
-    Build) RunMake "$Target" ;;
+    Build|Run) RunMake "$Target" ;;
     Rebuild)
         RunMake Clean
         RunMake "$Target"

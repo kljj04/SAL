@@ -5,5 +5,13 @@
 include Makefiles/Configs.mk
 include Makefiles/Utils.mk
 include Makefiles/SAL.mk
+include Makefiles/Test.mk
 
-.PHONY: All Clean Format BuildLinux BuildWin64 BuildAll
+All: $(SAL_TARGET) $(TEST_TARGET)
+
+Test: All
+TestLinux: BuildLinux
+TestWin64: BuildWin64
+TestAll: BuildAll
+
+.PHONY: All Clean Format BuildLinux BuildWin64 BuildAll Test Run TestAll TestLinux TestWin64
