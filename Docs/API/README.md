@@ -11,6 +11,7 @@
 | [SAL_GetError](SAL_GetError.md) | Function | Gets the last error message for the current thread |
 | [SAL_GetWindowByID](SAL_GetWindowByID.md) | Function | Gets the SAL window associated with an SDL window ID |
 | [SAL_Init](SAL_Init.md) | Function | Initializes SDL3 features |
+| [SAL_Log](SAL_Log.md) | Function | Logs a formatted message with application category and INFO priority |
 | [SAL_PollEvents](SAL_PollEvents.md) | Function | Dispatches all pending SDL events without waiting |
 | [SAL_Quit](SAL_Quit.md) | Function | Cleans up SDL3 features |
 | [SAL_WaitEvents](SAL_WaitEvents.md) | Function | Waits for an SDL event and dispatches pending events |

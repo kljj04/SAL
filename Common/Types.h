@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <stdarg.h>
 #include <stdint.h>
 #include <stddef.h>
 #ifdef SAL_PLATFORM_LINUX
@@ -38,27 +39,31 @@
 #undef ATTRIBUTE
 #undef STATIC_ASSERT
 
-#define CONST          const
-#define STATIC         static
-#define EXTERN         extern
-#define INLINE         inline
-#define VOLATILE       volatile
-#define CONSTEXPR      constexpr
-#define TLOCAL         thread_local
-#define AUTO           auto
-#define SIGNED         signed
-#define UNSIGNED       unsigned
-#define NULLPTR        nullptr
-#define ATTRIBUTE(...) __attribute__((__VA_ARGS__))
-#define NULL           ((VOID *) 0)
-#define TRUE           ((BOOLEAN) 1)
-#define FALSE          ((BOOLEAN) 0)
-#define PACKED         ATTRIBUTE(packed)
-#define MS_ABI         ATTRIBUTE(ms_abi)
-#define SYSV_ABI       ATTRIBUTE(sysv_abi)
-#define NORETURN       ATTRIBUTE(noreturn)
-#define ASM                               __asm__ VOLATILE
-#define STATIC_ASSERT(Condition, Message) static_assert(Condition, Message)
+#define CONST               const
+#define STATIC              static
+#define EXTERN              extern
+#define INLINE              inline
+#define VOLATILE            volatile
+#define CONSTEXPR           constexpr
+#define TLOCAL              thread_local
+#define AUTO                auto
+#define SIGNED              signed
+#define UNSIGNED            unsigned
+#define NULLPTR             nullptr
+#define ATTRIBUTE(...)      __attribute__((__VA_ARGS__))
+#define NULL                ((VOID *) 0)
+#define TRUE                ((BOOLEAN) 1)
+#define FALSE               ((BOOLEAN) 0)
+#define PACKED              ATTRIBUTE(packed)
+#define MS_ABI              ATTRIBUTE(ms_abi)
+#define SYSV_ABI            ATTRIBUTE(sysv_abi)
+#define NORETURN            ATTRIBUTE(noreturn)
+#define ASM                 __asm__ VOLATILE
+#define VA_START(A, P)      va_start(A, P)
+#define VA_END(A)           va_end(A)
+#define VA_ARG(A, T)        va_arg(A, T)
+#define VA_COPY(D, S)       va_copy(D, S)
+#define STATIC_ASSERT(C, M) static_assert(C, M)
 
 #ifdef CC_CLANG
 #define NO_OPT ATTRIBUTE(optnone)
@@ -127,6 +132,7 @@ typedef CHAR16            *PCHAR16, *STRING16;
 typedef CONST CHAR8       *PCCHAR8, *CSTRING8, *CSTRING;
 typedef CONST CHAR16      *PCCHAR16, *CSTRING16;
 typedef INT64              LOFFSET, OFFSET64;
+typedef va_list            VA_LIST;
 
 #ifdef SAL_PLATFORM_LINUX
 typedef pid_t   PID;
@@ -138,7 +144,6 @@ typedef ssize_t SSIZE;
 typedef INT64 OFFSET;
 typedef INTN  SSIZE;
 #endif
-
 
 #undef UINT128_MAX
 #undef INT128_MAX
