@@ -20,4 +20,4 @@ Use a fresh structure for creation. Do not create another window over a live str
 
 SAL currently provides initialization and window lifecycle functions. Applications handle events and rendering directly through SDL3.
 
-See the [API reference](../API/README.md) for the current interfaces.
+See the [API reference](API/README.md) for the current interfaces.

@@ -1,0 +1,19 @@
+[SAL_GetWindowByID]
+en_US|Desc> Looks up the SAL window associated with an SDL window ID.
+ko_KR|Desc> SDL 창 ID에 연결된 SAL 창을 찾습니다.
+en_US|Param.ID> SDL window ID to look up.
+ko_KR|Param.ID> 조회할 SDL 창 ID입니다.
+en_US|Return> A pointer to the associated SAL_WINDOW, or NULL if no SAL window is associated with the ID.
+ko_KR|Return> 연결된 SAL_WINDOW의 포인터를 반환합니다. 연결된 창이 없으면 NULL을 반환합니다.
+
+[SAL_WaitEvents]
+en_US|Desc> Waits for one SDL event, dispatches it, and then drains the remaining event queue.
+ko_KR|Desc> SDL 이벤트 하나를 기다려 처리한 뒤 큐에 남은 이벤트를 처리합니다.
+en_US|Return> TRUE if an event was received and dispatched, FALSE if the wait fails.
+ko_KR|Return> 이벤트를 받아 처리하면 TRUE, 대기에 실패하면 FALSE를 반환합니다.
+
+[SAL_PollEvents]
+en_US|Desc> Dispatches all pending SDL events without waiting for new ones.
+ko_KR|Desc> 새 이벤트를 기다리지 않고 큐에 쌓인 SDL 이벤트를 모두 처리합니다.
+en_US|Return> TRUE if at least one event was taken from the queue, FALSE if none was available.
+ko_KR|Return> 큐에서 이벤트를 하나 이상 꺼냈으면 TRUE, 꺼낼 이벤트가 없었으면 FALSE를 반환합니다.

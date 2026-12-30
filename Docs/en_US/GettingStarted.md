@@ -58,4 +58,4 @@ The bundled test application demonstrates the same basic lifecycle. Build and ru
 
 ## Next steps
 
-See [Architecture](Architecture.md) for ownership rules and the [API reference](../API/README.md) for function details.
+See [Architecture](Architecture.md) for ownership rules and the [API reference](API/README.md) for function details.

@@ -57,19 +57,11 @@ SAL_INTERNAL VOID SAL_DispatchEvent(CONST SDL_Event *Event)
     }
 }
 
-/// [SAL_GetWindowByID]
-/// Desc> Gets the SAL window associated with an SDL window ID
-/// Param.ID> SDL window ID
-/// Return> Pointer to the SAL window, or NULL if not found
 SAL_API SAL_WINDOW *SAL_GetWindowByID(UINT32 ID)
 {
     return SAL_GetWindowFromSDL(SDL_GetWindowFromID(ID));
 }
 
-/// [SAL_PollEvents]
-/// Desc> Dispatches all pending SDL events without waiting
-/// Param> None
-/// Return> TRUE if at least one event was processed, FALSE otherwise
 SAL_API BOOLEAN SAL_PollEvents(VOID)
 {
     SDL_Event Event;
@@ -84,10 +76,6 @@ SAL_API BOOLEAN SAL_PollEvents(VOID)
     return Processed;
 }
 
-/// [SAL_WaitEvents]
-/// Desc> Waits for an SDL event and dispatches pending events
-/// Param> None
-/// Return> TRUE if successful, FALSE otherwise
 SAL_API BOOLEAN SAL_WaitEvents(VOID)
 {
     SDL_Event Event;

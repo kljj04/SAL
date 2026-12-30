@@ -1,0 +1,47 @@
+[SAL_DestroyWindow]
+en_US|Desc> Destroys the SDL window and its renderer, then resets the caller-owned SAL_WINDOW.
+ko_KR|Desc> SDL 창과 렌더러를 파괴한 뒤 호출자가 소유한 SAL_WINDOW를 초기 상태로 되돌립니다.
+en_US|Param.Window> SAL_WINDOW associated with the window to destroy.
+ko_KR|Param.Window> 파괴할 창에 연결된 SAL_WINDOW의 포인터입니다.
+en_US|Return> TRUE if the window was destroyed, FALSE if Window is NULL or has no SDL window.
+ko_KR|Return> 창을 파괴했으면 TRUE를 반환합니다. Window가 NULL이거나 SDL 창이 없으면 FALSE를 반환합니다.
+en_US|Warning> Destroy child windows before destroying their parent.
+ko_KR|Warning> 부모 창을 파괴하기 전에 자식 창을 먼저 파괴하세요.
+
+[SAL_CreateSubwindow]
+en_US|Desc> Creates an SDL window and renderer, then associates the window with an existing parent.
+ko_KR|Desc> SDL 창과 렌더러를 만든 뒤 새 창을 기존 부모 창에 연결합니다.
+en_US|Param.Window> Caller-owned SAL_WINDOW to initialize for the child.
+ko_KR|Param.Window> 자식 창에 사용할 호출자 소유 SAL_WINDOW의 포인터입니다.
+en_US|Param.Parent> An existing parent SAL_WINDOW distinct from Window.
+ko_KR|Param.Parent> Window와 다른 기존 부모 SAL_WINDOW의 포인터입니다.
+en_US|Param.Title> Window title.
+ko_KR|Param.Title> 창 제목입니다.
+en_US|Param.Width> Requested window width.
+ko_KR|Param.Width> 요청할 창 너비입니다.
+en_US|Param.Height> Requested window height.
+ko_KR|Param.Height> 요청할 창 높이입니다.
+en_US|Param.Flags> SDL window flags, such as SDL_WINDOW_RESIZABLE.
+ko_KR|Param.Flags> SDL_WINDOW_RESIZABLE 같은 SDL 창 플래그입니다.
+en_US|Return> TRUE on success, FALSE if the arguments are invalid, creation fails, or SDL cannot set the parent.
+ko_KR|Return> 성공하면 TRUE를 반환합니다. 인자가 잘못됐거나 생성 또는 부모 연결에 실패하면 FALSE를 반환합니다.
+en_US|Note> Keep Window at the same address until the child window is destroyed.
+ko_KR|Note> 자식 창을 파괴할 때까지 Window의 주소를 유지하세요.
+
+[SAL_CreateWindow]
+en_US|Desc> Creates an SDL window and renderer and stores them in a caller-owned SAL_WINDOW.
+ko_KR|Desc> SDL 창과 렌더러를 생성해 호출자가 소유한 SAL_WINDOW에 저장합니다.
+en_US|Param.Window> Caller-owned SAL_WINDOW to initialize.
+ko_KR|Param.Window> 초기화할 호출자 소유 SAL_WINDOW의 포인터입니다.
+en_US|Param.Title> Window title.
+ko_KR|Param.Title> 창 제목입니다.
+en_US|Param.Width> Requested window width.
+ko_KR|Param.Width> 요청할 창 너비입니다.
+en_US|Param.Height> Requested window height.
+ko_KR|Param.Height> 요청할 창 높이입니다.
+en_US|Param.Flags> SDL window flags, such as SDL_WINDOW_RESIZABLE.
+ko_KR|Param.Flags> SDL_WINDOW_RESIZABLE 같은 SDL 창 플래그입니다.
+en_US|Return> TRUE on success, FALSE if Window is NULL or the window, renderer, or SAL association cannot be created.
+ko_KR|Return> 성공하면 TRUE를 반환합니다. Window가 NULL이거나 창·렌더러 생성 또는 SAL 연결에 실패하면 FALSE를 반환합니다.
+en_US|Note> Keep Window at the same address until it is destroyed. SDL window properties store that address.
+ko_KR|Note> 창을 파괴할 때까지 Window의 주소를 유지하세요. SDL 창 속성에 이 주소가 저장됩니다.

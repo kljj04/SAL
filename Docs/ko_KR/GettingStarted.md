@@ -58,4 +58,4 @@ INT32 main(VOID)
 
 ## 다음 단계
 
-자원 소유권은 [설계](Architecture.md), 각 함수의 세부 사항은 [API 참조](../API/README.md)를 참고합니다.
+자원 소유권은 [설계](Architecture.md), 각 함수의 세부 사항은 [API 참조](API/README.md)를 참고합니다.

@@ -45,4 +45,4 @@ SDL3 release 3.4.2를 정적 의존성으로 빌드합니다. SDL3 소스가 없
 
 ## 다음 단계
 
-[시작하기](GettingStarted.md)와 [API 참조](../API/README.md)를 참고합니다.
+[시작하기](GettingStarted.md)와 [API 참조](API/README.md)를 참고합니다.

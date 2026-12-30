@@ -13,4 +13,4 @@ Start with the build guide and the first application guide.
 | [Window management](Windows.md) | Window resources and parent relationships |
 | [Coding conventions](Directions.md) | Naming, formatting and API documentation |
 | [Validation](Validation.md) | Build and runtime checks |
-| [API reference](../API/README.md) | Shared English API documentation |
+| [API reference](API/README.md) | English API reference |

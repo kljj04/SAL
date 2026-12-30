@@ -13,4 +13,4 @@
 | [창 관리](Windows.md) | 창 자원과 부모 관계 |
 | [코드 작성 규칙](Directions.md) | 네이밍, 포맷 및 API 문서화 |
 | [검증](Validation.md) | 빌드와 실행 검사 |
-| [API 참조](../API/README.md) | 공통 영문 API 문서 |
+| [API 참조](API/README.md) | 한국어 API 참조 문서 |

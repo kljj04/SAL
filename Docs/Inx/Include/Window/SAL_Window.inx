@@ -1,0 +1,13 @@
+[SAL_WINDOW]
+en_US|Desc>
+ko_KR|Desc>
+en_US|Member.Window>
+ko_KR|Member.Window>
+en_US|Member.Renderer>
+ko_KR|Member.Renderer>
+en_US|Member.UserData>
+ko_KR|Member.UserData>
+en_US|Member.ShouldClose>
+ko_KR|Member.ShouldClose>
+en_US|Member.EventCallback>
+ko_KR|Member.EventCallback>

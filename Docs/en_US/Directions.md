@@ -24,6 +24,10 @@ Run `./Scripts/Run.sh --format` to apply the repository's clang-format configura
 
 ## Comments and documentation
 
-Keep the project path, project name and copyright banner at the beginning of source files. Avoid ordinary implementation comments; use descriptive names and clear control flow.
+Keep the project-relative path, project name and copyright banner at the beginning of source files. Do not add ordinary implementation comments; use descriptive names and clear control flow instead.
 
-Public API documentation uses the existing Inxygen `///` blocks. The generated English reference is shared by both documentation languages. The maintainer-only generation command is `./Scripts/Run.sh --updatedocs`; it requires the local documentation script and Inxygen installation.
+Document public APIs in UTF-8 [InxFiles](../Inx). Match the C file location: `SAL/Source/Main/SAL_Main.c` maps to `Docs/Inx/Source/Main/SAL_Main.inx`, and header-only symbols go under `Docs/Inx/Include`.
+
+Use a `[Symbol]` section with paired `en_US|Key>` and `ko_KR|Key>` fields. Use `Param.Name>` for named parameters and `Param.*>` for variadic arguments. Inxygen reads declarations from C files; add a shared `Signature>` only if it cannot resolve one automatically.
+
+See the [contribution guide](../../CONTRIBUTION.md#api-documentation) for regeneration. Update the InxFiles to change the generated [English API reference](API/README.md).

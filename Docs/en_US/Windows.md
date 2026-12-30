@@ -4,9 +4,9 @@
 
 ## Creating and destroying windows
 
-Pass a fresh caller-owned `SAL_WINDOW` to [SAL_CreateWindow](../API/SAL_CreateWindow.md). The title, dimensions and flags are passed to SDL3. Check the result before using the window or renderer.
+Pass a fresh caller-owned `SAL_WINDOW` to [SAL_CreateWindow](API/Include/Window/SAL_Window/SAL_CreateWindow.md). The title, dimensions and flags are passed to SDL3. Check the result before using the window or renderer.
 
-Use [SAL_DestroyWindow](../API/SAL_DestroyWindow.md) to release both resources and reset the structure. Do not destroy the same SDL resources separately and then pass the stale structure to SAL.
+Use [SAL_DestroyWindow](API/Include/Window/SAL_Window/SAL_DestroyWindow.md) to release both resources and reset the structure. Do not destroy the same SDL resources separately and then pass the stale structure to SAL.
 
 ## Structure members
 
@@ -21,7 +21,7 @@ SAL does not automatically free memory referenced by `UserData` or set `ShouldCl
 
 ## Parent-associated windows
 
-Use [SAL_CreateSubwindow](../API/SAL_CreateSubwindow.md) with an existing parent. Each successful call creates its own SDL window and renderer. The parent relationship is established using SDL; behavior can vary by backend.
+Use [SAL_CreateSubwindow](API/Include/Window/SAL_Window/SAL_CreateSubwindow.md) with an existing parent. Each successful call creates its own SDL window and renderer. The parent relationship is established using SDL; behavior can vary by backend.
 
 Destroy child windows first. The caller must keep the associated structures valid and must not use stale handles after a parent is destroyed.
 

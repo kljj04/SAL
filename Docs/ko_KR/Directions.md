@@ -24,6 +24,10 @@ STATIC VOID ResetWindow(SAL_WINDOW *Window)
 
 ## 주석과 문서화
 
-소스 파일 상단에 프로젝트 기준 경로, 프로젝트 이름 및 저작권 헤더를 작성합니다. 일반 구현 주석은 지양하고 명확한 이름과 제어 흐름으로 표현합니다.
+소스 파일 상단에 프로젝트 기준 경로, 프로젝트 이름 및 저작권 헤더를 작성합니다. 일반 구현 주석은 사용하지 않고 명확한 이름과 제어 흐름으로 표현합니다.
 
-공개 API 문서에는 기존 Inxygen `///` 블록을 사용합니다. 생성된 영문 API 참조는 두 언어에서 공유합니다. 관리자 전용 생성 명령은 `./Scripts/Run.sh --updatedocs`이며 로컬 문서 생성 스크립트와 Inxygen 설치가 필요합니다.
+공개 API 문서는 UTF-8 [InxFile](../Inx)에 작성합니다. C 파일의 위치를 따라 `SAL/Source/Main/SAL_Main.c`에 대응하는 문서는 `Docs/Inx/Source/Main/SAL_Main.inx`에 두고, 헤더에만 있는 심볼은 `Docs/Inx/Include` 아래에 둡니다.
+
+`[심볼명]` 섹션에 `en_US|Key>`와 `ko_KR|Key>`를 한 쌍으로 작성합니다. 이름 있는 매개변수는 `Param.Name>`, 가변 인자는 `Param.*>`로 적습니다. Inxygen이 C 파일에서 선언을 가져오며, 선언을 찾지 못할 때만 두 언어에 공통으로 쓰는 `Signature>`를 추가합니다.
+
+생성 방법은 [기여 안내](../../CONTRIBUTION.md#api-documentation)를 참고하세요. [한국어 API 참조](API/README.md)의 내용은 InxFile을 수정해서 갱신합니다.

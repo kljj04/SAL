@@ -24,9 +24,9 @@ INT32 main(VOID)
     {
         SAL_PollEvents();
 
-        SDL_SetRenderDrawColor(Window.Renderer, 30, 30, 40, 255);
-        SDL_RenderClear(Window.Renderer);
-        SDL_RenderPresent(Window.Renderer);
+        SAL_SetRenderColor(&Window, 30, 30, 40, 255);
+        SAL_RenderClear(&Window);
+        SAL_RenderPresent(&Window);
         SDL_Delay(16);
     }
 

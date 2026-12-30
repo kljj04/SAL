@@ -45,4 +45,4 @@ Build outputs are under `Build/Binaries/<platform>/<build type>/`. Linux produce
 
 ## Next steps
 
-See [Getting started](GettingStarted.md) and the [API reference](../API/README.md).
+See [Getting started](GettingStarted.md) and the [API reference](API/README.md).

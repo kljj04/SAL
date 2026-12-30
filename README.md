@@ -1,5 +1,10 @@
 # SAL
 
+[![License: MIT-0](https://img.shields.io/badge/License-MIT--0-blue?style=flat-square)](LICENSE)
+![Language: C23](https://img.shields.io/badge/Language-C23-A8B9CC?style=flat-square&logo=c&logoColor=white)
+[![SDL3](https://img.shields.io/badge/SDL-3.4.2-blue?style=flat-square)](https://wiki.libsdl.org/SDL3/FrontPage)
+![Platforms](https://img.shields.io/badge/Platforms-Linux%20%7C%20Windows-lightgrey?style=flat-square)
+
 SAL (SDL Abstraction Layer) is a C library built on SDL3. It provides a small set of higher-level interfaces while retaining direct access to SDL.
 
 ## Project overview
@@ -23,7 +28,7 @@ See the [build guide](Docs/en_US/Build.md) for requirements and build options.
 
 ## Documentation
 
-[English documentation](Docs/en_US/README.md) · [한국어 문서](Docs/ko_KR/README.md) · [API reference](Docs/API/README.md)
+[English documentation](Docs/en_US/README.md) · [한국어 문서](Docs/ko_KR/README.md) · [API reference](Docs/en_US/API/README.md) · [API 참조](Docs/ko_KR/API/README.md)
 
 ## License
 

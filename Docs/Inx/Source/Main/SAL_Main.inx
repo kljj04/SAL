@@ -1,0 +1,39 @@
+[SAL_Init]
+en_US|Desc> Initializes SDL with the subsystems listed in SAL_INIT_EVERYTHING.
+ko_KR|Desc> SAL_INIT_EVERYTHING에 지정된 SDL 하위 시스템을 초기화합니다.
+en_US|Return> TRUE on success, FALSE if SDL initialization fails.
+ko_KR|Return> 초기화에 성공하면 TRUE, 실패하면 FALSE를 반환합니다.
+
+[SAL_SetError]
+en_US|Desc> Formats and replaces the SDL error message for the calling thread.
+ko_KR|Desc> 서식에 맞춰 메시지를 만들고 호출한 스레드의 SDL 오류 메시지를 교체합니다.
+en_US|Param.Message> printf-style error message format string.
+ko_KR|Param.Message> printf 형식의 오류 메시지 서식 문자열입니다.
+en_US|Param.*> Additional arguments matching the format specifiers.
+ko_KR|Param.*> 서식 지정자에 대응하는 추가 인자입니다.
+en_US|Return> Always FALSE. This lets callers set an error and return FALSE in one statement.
+ko_KR|Return> 항상 FALSE를 반환합니다. 한 문장에서 오류를 기록하고 FALSE를 반환할 때 사용할 수 있습니다.
+
+[SAL_ClearError]
+en_US|Desc> Clears the SDL error message for the calling thread.
+ko_KR|Desc> 호출한 스레드의 SDL 오류 메시지를 지웁니다.
+en_US|Return> Always TRUE.
+ko_KR|Return> 항상 TRUE를 반환합니다.
+
+[SAL_Log]
+en_US|Desc> Writes a formatted message to the SDL application log at INFO priority.
+ko_KR|Desc> 서식을 적용한 메시지를 SDL 애플리케이션 로그에 INFO 우선순위로 기록합니다.
+en_US|Param.Message> printf-style log message format string.
+ko_KR|Param.Message> printf 형식의 로그 메시지 서식 문자열입니다.
+en_US|Param.*> Additional arguments matching the format specifiers.
+ko_KR|Param.*> 서식 지정자에 대응하는 추가 인자입니다.
+
+[SAL_GetError]
+en_US|Desc> Gets the last SDL error message recorded for the calling thread.
+ko_KR|Desc> 호출한 스레드에 기록된 마지막 SDL 오류 메시지를 가져옵니다.
+en_US|Return> An SDL-owned string, or an empty string if no error is set.
+ko_KR|Return> SDL이 소유한 문자열을 반환합니다. 기록된 오류가 없으면 빈 문자열을 반환합니다.
+
+[SAL_Quit]
+en_US|Desc> Shuts down SDL and releases its global resources.
+ko_KR|Desc> SDL을 종료하고 전역 리소스를 해제합니다.

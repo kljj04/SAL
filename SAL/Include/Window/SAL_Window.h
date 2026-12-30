@@ -8,14 +8,14 @@
 #include <SDL3/SDL.h>
 
 typedef struct SAL_WINDOW SAL_WINDOW;
-typedef VOID (*SAL_EVENT_CALLBACK)(SAL_WINDOW *Window, CONST SDL_Event *Event);
+typedef VOID              (*SAL_EVENT_CALLBACK)(SAL_WINDOW *Window, CONST SDL_Event *Event);
 
 struct SAL_WINDOW
 {
-    SDL_Window   *Window;
-    SDL_Renderer *Renderer;
-    PVOID         UserData;
-    BOOLEAN       ShouldClose;
+    SDL_Window        *Window;
+    SDL_Renderer      *Renderer;
+    PVOID              UserData;
+    BOOLEAN            ShouldClose;
     SAL_EVENT_CALLBACK EventCallback;
 };
 

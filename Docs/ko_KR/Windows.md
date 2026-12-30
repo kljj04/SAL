@@ -4,9 +4,9 @@
 
 ## 창 생성과 해제
 
-[SAL_CreateWindow](../API/SAL_CreateWindow.md)에 호출자가 관리하는 미사용 `SAL_WINDOW` 구조체를 전달합니다. 제목, 크기, 플래그는 SDL3에 전달됩니다. 성공 여부를 확인한 뒤 창과 렌더러를 사용합니다.
+[SAL_CreateWindow](API/Include/Window/SAL_Window/SAL_CreateWindow.md)에 호출자가 관리하는 미사용 `SAL_WINDOW` 구조체를 전달합니다. 제목, 크기, 플래그는 SDL3에 전달됩니다. 성공 여부를 확인한 뒤 창과 렌더러를 사용합니다.
 
-[SAL_DestroyWindow](../API/SAL_DestroyWindow.md)는 두 자원을 해제하고 구조체를 초기화합니다. SDL 자원을 직접 해제한 뒤 무효화된 구조체를 SAL에 다시 전달하지 않습니다.
+[SAL_DestroyWindow](API/Include/Window/SAL_Window/SAL_DestroyWindow.md)는 두 자원을 해제하고 구조체를 초기화합니다. SDL 자원을 직접 해제한 뒤 무효화된 구조체를 SAL에 다시 전달하지 않습니다.
 
 ## 구조체 멤버
 
@@ -21,7 +21,7 @@ SAL은 `UserData`가 가리키는 메모리를 자동으로 해제하거나 이�
 
 ## 부모 창과 하위 창
 
-기존 부모 창을 [SAL_CreateSubwindow](../API/SAL_CreateSubwindow.md)에 전달합니다. 호출에 성공하면 별도의 SDL 창과 렌더러가 생성됩니다. 부모 관계는 SDL에서 설정하며 동작은 백엔드에 따라 달라질 수 있습니다.
+기존 부모 창을 [SAL_CreateSubwindow](API/Include/Window/SAL_Window/SAL_CreateSubwindow.md)에 전달합니다. 호출에 성공하면 별도의 SDL 창과 렌더러가 생성됩니다. 부모 관계는 SDL에서 설정하며 동작은 백엔드에 따라 달라질 수 있습니다.
 
 하위 창을 먼저 해제합니다. 호출자는 관련 구조체의 수명을 관리하며 부모 창이 해제된 후 무효화된 핸들을 사용하지 않습니다.
 
