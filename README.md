@@ -1,3 +1,12 @@
+# THIS PROJECT HAS BEEN RENAMED
+
+> [!WARNING]
+> SAL has been renamed to [XADF](https://github.com/kljj04/XADF)
+> (eXtended Application Development Framework).
+>
+> This repository is archived and is no longer actively maintained.
+> All future development will take place in the XADF repository.
+
 # SAL
 
 [![License: MIT-0](https://img.shields.io/badge/License-MIT--0-blue?style=flat-square)](LICENSE)
